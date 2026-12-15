@@ -90,7 +90,7 @@ ZZ
 
 zopen_install()
 {
-  cmake --build build --target install-clang-tidy-stripped -- -j $ZOPEN_NUM_JOBS
+  cmake --build build --target install-clang-tidy-stripped -- -j $ZOPEN_NUM_JOBS || return
   # Builtin headers (stddef.h, zos_wrappers, ...) for <prefix>/lib/clang/<ver>/include
   cmake --build build --target install-clang-resource-headers -- -j $ZOPEN_NUM_JOBS
 }
